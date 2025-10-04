@@ -1,0 +1,1075 @@
+{
+  "info": {
+    "name": "ESS Portal API - Complete with Test Data",
+    "description": "Complete API collection with pre-filled test data. Just import and click Send!",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "🔐 1. SETUP - Create Test Accounts",
+      "description": "Run these in order to create test accounts",
+      "item": [
+        {
+          "name": "1.1 Register Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('admin_id', response.data.user.id);",
+                  "    console.log('✅ Admin created with ID:', response.data.user.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{admin_email}}\",\n  \"password\": \"{{admin_password}}\",\n  \"firstName\": \"Admin\",\n  \"lastName\": \"User\",\n  \"role\": \"admin\",\n  \"department\": \"Human Resources\",\n  \"designation\": \"HR Administrator\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            },
+            "description": "Creates admin account for testing"
+          }
+        },
+        {
+          "name": "1.2 Register Manager",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('manager_id', response.data.user.id);",
+                  "    console.log('✅ Manager created with ID:', response.data.user.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{manager_email}}\",\n  \"password\": \"{{manager_password}}\",\n  \"firstName\": \"Sarah\",\n  \"lastName\": \"Johnson\",\n  \"role\": \"manager\",\n  \"department\": \"Engineering\",\n  \"designation\": \"Engineering Manager\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            },
+            "description": "Creates manager account for testing"
+          }
+        },
+        {
+          "name": "1.3 Register Employee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('employee_id', response.data.user.id);",
+                  "    console.log('✅ Employee created with ID:', response.data.user.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{employee_email}}\",\n  \"password\": \"{{employee_password}}\",\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"role\": \"employee\",\n  \"department\": \"Engineering\",\n  \"designation\": \"Senior Software Engineer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            },
+            "description": "Creates employee account for testing"
+          }
+        },
+        {
+          "name": "1.4 Login as Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('token', response.data.token);",
+                  "    pm.environment.set('user_id', response.data.user.id);",
+                  "    console.log('✅ Logged in as Admin. Token saved.');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{admin_email}}\",\n  \"password\": \"{{admin_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            },
+            "description": "Login as admin to get auth token"
+          }
+        },
+        {
+          "name": "1.5 Assign Manager to Employee",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"managerId\": {{manager_id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/{{employee_id}}/manager",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{employee_id}}", "manager"]
+            },
+            "description": "Assign manager to employee (Required for leave approval)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🔑 2. Authentication & Profile",
+      "item": [
+        {
+          "name": "Login as Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('token', response.data.token);",
+                  "    pm.environment.set('user_id', response.data.user.id);",
+                  "    console.log('✅ Logged in as Admin');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{admin_email}}\",\n  \"password\": \"{{admin_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login as Manager",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('token', response.data.token);",
+                  "    pm.environment.set('user_id', response.data.user.id);",
+                  "    console.log('✅ Logged in as Manager');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{manager_email}}\",\n  \"password\": \"{{manager_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login as Employee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('token', response.data.token);",
+                  "    pm.environment.set('user_id', response.data.user.id);",
+                  "    console.log('✅ Logged in as Employee');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{employee_email}}\",\n  \"password\": \"{{employee_password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get My Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/profile",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe Updated\",\n  \"department\": \"Engineering\",\n  \"designation\": \"Lead Software Engineer\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/profile",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "profile"]
+            }
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"{{employee_password}}\",\n  \"newPassword\": \"NewPassword@123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/change-password",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "change-password"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "👥 3. User Management (Admin Only)",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": ["{{base_url}}"],
+              "path": ["users"]
+            },
+            "description": "Get list of all users in the system"
+          }
+        },
+        {
+          "name": "Assign Manager to Employee",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"managerId\": {{manager_id}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/{{employee_id}}/manager",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{employee_id}}", "manager"]
+            },
+            "description": "Assign a manager to an employee"
+          }
+        },
+        {
+          "name": "Remove Manager from Employee",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"managerId\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/{{employee_id}}/manager",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{employee_id}}", "manager"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "⏰ 4. Attendance Tracking",
+      "item": [
+        {
+          "name": "Check In (Employee)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('attendance_id', response.data.attendance.id);",
+                  "    console.log('✅ Checked in successfully');",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/attendance/check-in",
+              "host": ["{{base_url}}"],
+              "path": ["attendance", "check-in"]
+            },
+            "description": "Employee checks in for the day"
+          }
+        },
+        {
+          "name": "Check Out (Employee)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/attendance/check-out",
+              "host": ["{{base_url}}"],
+              "path": ["attendance", "check-out"]
+            },
+            "description": "Employee checks out"
+          }
+        },
+        {
+          "name": "Get Today's Attendance",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/attendance/today",
+              "host": ["{{base_url}}"],
+              "path": ["attendance", "today"]
+            }
+          }
+        },
+        {
+          "name": "Get My Attendance History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/attendance/my-attendance?page=1&limit=30",
+              "host": ["{{base_url}}"],
+              "path": ["attendance", "my-attendance"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "limit", "value": "30"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get My Attendance Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/attendance/my-stats?startDate=2025-09-01&endDate=2025-10-01",
+              "host": ["{{base_url}}"],
+              "path": ["attendance", "my-stats"],
+              "query": [
+                {"key": "startDate", "value": "2025-09-01"},
+                {"key": "endDate", "value": "2025-10-01"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Team Attendance (Manager)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/attendance/team?date=2025-10-01",
+              "host": ["{{base_url}}"],
+              "path": ["attendance", "team"],
+              "query": [
+                {"key": "date", "value": "2025-10-01"}
+              ]
+            },
+            "description": "Manager views team attendance"
+          }
+        },
+        {
+          "name": "Mark Employee Absent (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": {{employee_id}},\n  \"date\": \"2025-10-01\",\n  \"notes\": \"Unauthorized absence\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/attendance/mark-absent",
+              "host": ["{{base_url}}"],
+              "path": ["attendance", "mark-absent"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏖️ 5. Leave Management",
+      "item": [
+        {
+          "name": "Get My Leave Balances",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/leaves/balances?year=2025",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "balances"],
+              "query": [
+                {"key": "year", "value": "2025"}
+              ]
+            },
+            "description": "View available leave balances for each leave type"
+          }
+        },
+        {
+          "name": "Apply for Casual Leave",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('leave_id', response.data.leaveRequest.id);",
+                  "    console.log('✅ Leave applied. ID:', response.data.leaveRequest.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaveType\": \"casual\",\n  \"startDate\": \"2025-10-15\",\n  \"endDate\": \"2025-10-17\",\n  \"reason\": \"Personal work - need to attend family function\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/leaves/apply",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "apply"]
+            },
+            "description": "Employee applies for casual leave"
+          }
+        },
+        {
+          "name": "Apply for Sick Leave",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"leaveType\": \"sick\",\n  \"startDate\": \"2025-10-20\",\n  \"endDate\": \"2025-10-21\",\n  \"reason\": \"Medical appointment and recovery - doctor's advice\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/leaves/apply",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "apply"]
+            }
+          }
+        },
+        {
+          "name": "Get My Leaves",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/leaves/my-leaves?page=1&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "my-leaves"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "limit", "value": "20"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Leave by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/leaves/{{leave_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "{{leave_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Leave Stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/leaves/stats?year=2025",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "stats"],
+              "query": [
+                {"key": "year", "value": "2025"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Cancel My Leave",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/leaves/{{leave_id}}/cancel",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "{{leave_id}}", "cancel"]
+            }
+          }
+        },
+        {
+          "name": "Get Team Leaves - Pending (Manager)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/leaves/team?status=pending&page=1&limit=50",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "team"],
+              "query": [
+                {"key": "status", "value": "pending"},
+                {"key": "page", "value": "1"},
+                {"key": "limit", "value": "50"}
+              ]
+            },
+            "description": "Manager views pending leave requests"
+          }
+        },
+        {
+          "name": "Approve Leave (Manager)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\",\n  \"managerComments\": \"Leave approved. Enjoy your time off!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/leaves/{{leave_id}}/status",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "{{leave_id}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Reject Leave (Manager)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"rejected\",\n  \"managerComments\": \"Unfortunately we need you during this period due to critical project deadlines\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/leaves/{{leave_id}}/status",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "{{leave_id}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Get Team Leave Calendar (Manager)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/leaves/team/calendar?startDate=2025-10-01&endDate=2025-10-31",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "team", "calendar"],
+              "query": [
+                {"key": "startDate", "value": "2025-10-01"},
+                {"key": "endDate", "value": "2025-10-31"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Leave Allocation (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeId\": {{employee_id}},\n  \"leaveType\": \"annual\",\n  \"year\": 2025,\n  \"totalAllocated\": 25\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/leaves/allocation",
+              "host": ["{{base_url}}"],
+              "path": ["leaves", "allocation"]
+            },
+            "description": "Admin updates leave quota for employee"
+          }
+        }
+      ]
+    },
+    {
+      "name": "📄 6. HR Documents",
+      "item": [
+        {
+          "name": "Get Active HR Templates",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    const response = pm.response.json();",
+                  "    if (response.data.templates && response.data.templates.length > 0) {",
+                  "        pm.environment.set('template_id', response.data.templates[0].id);",
+                  "    }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/hr-documents/templates?isActive=true",
+              "host": ["{{base_url}}"],
+              "path": ["hr-documents", "templates"],
+              "query": [
+                {"key": "isActive", "value": "true"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create HR Template (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "    const response = pm.response.json();",
+                  "    pm.environment.set('template_id', response.data.template.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"templateName\": \"Work Experience Certificate\",\n  \"description\": \"Certificate of employment and work experience\",\n  \"category\": \"experience\",\n  \"content\": \"This is to certify that {EMPLOYEE_NAME} has been employed with {COMPANY_NAME} from {DATE_JOINED} as {DESIGNATION} in the {DEPARTMENT} department. During this tenure, the employee has shown dedication and professionalism.\",\n  \"requiresApproval\": true,\n  \"requiredFields\": [],\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/hr-documents/templates",
+              "host": ["{{base_url}}"],
+              "path": ["hr-documents", "templates"]
+            }
+          }
+        },
+        {
+          "name": "Request HR Document (Employee)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"templateId\": {{template_id}},\n  \"additionalInfo\": {},\n  \"urgency\": \"normal\",\n  \"purpose\": \"Needed for visa application\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/hr-documents/requests",
+              "host": ["{{base_url}}"],
+              "path": ["hr-documents", "requests"]
+            }
+          }
+        },
+        {
+          "name": "Get My HR Document Requests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/hr-documents/requests/my-requests?page=1&limit=20",
+              "host": ["{{base_url}}"],
+              "path": ["hr-documents", "requests", "my-requests"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "limit", "value": "20"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Team HR Requests (Manager)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/hr-documents/requests/team?status=pending",
+              "host": ["{{base_url}}"],
+              "path": ["hr-documents", "requests", "team"],
+              "query": [
+                {"key": "status", "value": "pending"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Approve HR Document Request (Manager)",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"approved\",\n  \"managerComments\": \"Document request approved\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/hr-documents/requests/1/status",
+              "host": ["{{base_url}}"],
+              "path": ["hr-documents", "requests", "1", "status"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📊 7. Reports",
+      "item": [
+        {
+          "name": "Get My Attendance Report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reports/my-attendance?startDate=2025-09-01&endDate=2025-09-30&status=all",
+              "host": ["{{base_url}}"],
+              "path": ["reports", "my-attendance"],
+              "query": [
+                {"key": "startDate", "value": "2025-09-01"},
+                {"key": "endDate", "value": "2025-09-30"},
+                {"key": "status", "value": "all"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Team Attendance Report (Manager)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reports/team-attendance?startDate=2025-09-01&endDate=2025-09-30",
+              "host": ["{{base_url}}"],
+              "path": ["reports", "team-attendance"],
+              "query": [
+                {"key": "startDate", "value": "2025-09-01"},
+                {"key": "endDate", "value": "2025-09-30"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get All Departments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reports/departments",
+              "host": ["{{base_url}}"],
+              "path": ["reports", "departments"]
+            }
+          }
+        },
+        {
+          "name": "Get My Team Members (Manager)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reports/team-members",
+              "host": ["{{base_url}}"],
+              "path": ["reports", "team-members"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📁 8. Personal Documents",
+      "item": [
+        {
+          "name": "Get My Documents",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/documents",
+              "host": ["{{base_url}}"],
+              "path": ["documents"]
+            }
+          }
+        },
+        {
+          "name": "Upload Document",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "document",
+                  "type": "file",
+                  "src": "/path/to/your/file.pdf",
+                  "description": "Select a file to upload"
+                },
+                {
+                  "key": "documentType",
+                  "value": "passport",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Passport copy for company records",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/documents/upload",
+              "host": ["{{base_url}}"],
+              "path": ["documents", "upload"]
+            },
+            "description": "Upload a personal document (passport, ID, etc.)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "❤️ Health Check",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/health",
+          "host": ["{{base_url}}"],
+          "path": ["health"]
+        },
+        "description": "Check if API server is running (no auth required)"
+      }
+    }
+  ]
+}

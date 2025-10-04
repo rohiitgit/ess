@@ -1,0 +1,55 @@
+# Maven target directory
+/target/
+
+# IntelliJ IDEA files
+/.idea/
+/*.iml
+
+# Eclipse files
+/.classpath
+/.project
+/.settings/
+
+# VS Code files
+/.vscode/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment files
+.env
+
+/backend/node_modules/
+/frontend/node_modules/
+
+# Dependency directories
+/node_modules/
+bower_components/
+
+# Compiled class files
+*.class
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# Backup files
+*~
+*.swp
+*.swo
+
+# Test output
+/test-output/
+
+# Coverage reports
+/coverage/
+*.lcov
+
+# Misc
+*.tmp
+*.bak
